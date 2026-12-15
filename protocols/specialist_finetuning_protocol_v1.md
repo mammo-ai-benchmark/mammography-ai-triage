@@ -2,7 +2,7 @@
 
 **Effective Date:** 2026-11-24  
 **Branch:** `triage-specialist-finetuning`  
-**Status:** DRAFT / EXPLORATORY (ZERO GPU TRAINING LAUNCHED)  
+**Status:** EXECUTED & LOCKED (POST-HOC EXPLORATORY SENSITIVITY ANALYSIS — SEE `reports/experiments/exp1/`)  
 **Primary Benchmark Disclosure:** The frozen 6-model primary benchmark (`protocols/protocol_v1.md`) remains unmodified. External NLBS results for `gmic_pretrained` (`0.8541` AUROC, `97.35%` @98% sensitivity, `24.27%` dismissal) were already observed on `2026-11-22`. Accordingly, `gmic_rsna_finetuned` and `nyu_fourview_rsna_finetuned` are **strictly registered as supplementary exploratory sensitivity experiments** (post-observation), NOT part of the primary 6-model benchmark.
 
 ---

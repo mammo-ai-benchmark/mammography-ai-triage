@@ -10,8 +10,8 @@ The experimental training, calibration, prediction locking, and statistical audi
    - Upstream archival SHA: `1e61f44cc3f0918ae1a324929873f1c50b310794`
    - Covers: Paired two-stage nested bootstrap, pooled 30-test global Holm check, Exp 1 paired CIs, IMDB/MIAS CIs (`scripts/run_statistical_audit_extended.py`), and post-hoc exploratory NLBS normal vs false-positive recall stratification (`scripts/run_nlbs_normal_vs_fp_recall.py`).
 
-## 2. Scientific Invariance Across Cleanup
-This standalone repository (`https://github.com/mammo-ai-benchmark/mammography-ai-triage`) was assembled directly from those verified revisions with:
+## 2. Scientific Invariance & RSNA Manuscript Alignment
+This standalone repository (`https://github.com/mammo-ai-benchmark/mammography-ai-triage`) was assembled directly from those verified revisions and synchronized with the final RSNA *Radiology: Artificial Intelligence* Original Research submission package (`Abstract: 246` words, `Main text: 2,789` words, `35` references, `4` main tables, `6` main figures, `11` supplementary tables, `6` supplementary figures, `all_checks_passed: true`) with:
 - **Zero changes** to locked aggregate numerical outputs, statistical estimates, confidence intervals, P values, or figure source metrics.
 - Removal of non-redistributable dataset manifests, per-examination prediction CSVs, raw imaging/checkpoint binaries, internal development logs, and machine-specific Windows paths (replaced with repository-relative `Path(__file__).resolve().parents[1]`).
 - Removal of private cloud profile identifiers from shared scripts and documentation.

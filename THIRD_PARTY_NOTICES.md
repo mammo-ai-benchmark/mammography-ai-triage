@@ -1,10 +1,36 @@
-# Third-Party Notices & Licensing
+# Third-Party Notices & Mixed-License Attribution
 
-This repository contains original evaluation, calibration, and statistical analysis code plus adapter interfaces for external mammography AI models. **No upstream repositories, model weights, or medical imaging datasets are redistributed here.** Users who wish to run inference or training must obtain upstream code, checkpoints, and dataset approvals directly from the rights holders and comply with all applicable licenses.
+Author-written evaluation, preprocessing wrapper, statistical audit, and figure-generation code in this repository is licensed under the **MIT License** ([LICENSE](LICENSE)). Derived third-party source files bundled in `src/models/` remain under **Apache-2.0**, and **no external model weights, upstream model repositories, or medical imaging datasets are redistributed here**. Users who run external inference or training must obtain upstream code, checkpoints, and dataset approvals directly from the rights holders and comply with all applicable licenses.
 
 ---
 
-## 1. Upstream Model & Backbone Licenses
+## 1. Bundled Derived Code Under Apache-2.0
+
+| Repository File(s) | Upstream Source | Author / Attribution | Upstream License | Notes |
+|---|---|---|---|---|
+| `src/models/efficientnet_custom.py`, `src/models/efficient_net_custom_utils.py` | [`lukemelas/EfficientNet-PyTorch`](https://github.com/lukemelas/EfficientNet-PyTorch) | Luke Melas-Kyriazi (`lukemelas`), with adjustments by `workingcoder` and project integration adjustments | **Apache License 2.0** | Derived from `EfficientNet-PyTorch` (mirrors TensorFlow EfficientNet). Retained under Apache-2.0; full Apache-2.0 license terms apply (`http://www.apache.org/licenses/LICENSE-2.0`). |
+
+### Required Apache-2.0 Notice for `EfficientNet-PyTorch`
+```text
+Copyright (c) Luke Melas-Kyriazi (lukemelas)
+Source: https://github.com/lukemelas/EfficientNet-PyTorch
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+---
+
+## 2. Upstream Model & Backbone Licenses (Not Redistributed)
 
 | Model Identifier(s) | Upstream Repository / Source | Pinned Revision / Artifact | Verified Upstream License | Redistribution & Usage Notes |
 |---|---|---|---|---|
@@ -13,12 +39,12 @@ This repository contains original evaluation, calibration, and statistical analy
 | `resnet50_rsna` | `pytorch/vision` (`TorchVision ResNet-50`) | `ResNet50_Weights.IMAGENET1K_V2` (`resnet50-11ad3fa6.pth`) | **BSD-3-Clause** | Upstream ImageNet weights are BSD-3-Clause; RSNA fine-tuned weights are bound by the RSNA-SMBC DUA and are **not redistributed**. |
 | `gmic_pretrained`, `gmic_rsna_finetuned` | `nyukat/GMIC` | Revision `594029efe6184bcca3a151fa1dd46c5fd620cb25` (`sample_model_1.p`) | **AGPL-3.0** | Pretrained checkpoint is governed by AGPL-3.0; RSNA fine-tuned weights are additionally bound by the RSNA-SMBC DUA. Neither checkpoint nor upstream source code is redistributed here. |
 | `nyu_fourview_pretrained`, `nyu_fourview_rsna_finetuned` | `nyukat/breast_cancer_classifier` | Revision `6176ebea6950b0a953339593d2da417ab846dae0` (`sample_image_model.p`) | **AGPL-3.0** | Pretrained checkpoint is governed by AGPL-3.0; RSNA fine-tuned weights are additionally bound by the RSNA-SMBC DUA. Neither is redistributed here. |
-| `glam_pretrained` | `nyukat/GLAM` | `model_joint.ckpt` (Experiment 2 only) | **Proprietary NYU Non-Commercial Research License** | See Section 2 below regarding the in-memory PyTorch 2.x compatibility adjustment in `src/triage/exp2_adapters.py`. Neither `nyukat/GLAM` source nor `model_joint.ckpt` is redistributed. |
+| `glam_pretrained` | `nyukat/GLAM` | `model_joint.ckpt` (Experiment 2 only) | **Proprietary NYU Non-Commercial Research License** | See Section 3 below regarding the in-memory PyTorch 2.x compatibility adjustment in `src/triage/exp2_adapters.py`. Neither `nyukat/GLAM` source nor `model_joint.ckpt` is redistributed. |
 | `end2end_cbis_ddsm` | `lishen/end2end-all-conv` | Converted TorchScript inference graph (Experiment 2 only) | **CC BY-NC-SA 4.0** | Non-commercial ShareAlike; converted weights are **not redistributed**. |
 
 ---
 
-## 2. Special Notice: `nyukat/GLAM` Runtime Compatibility Adjustment (`src/triage/exp2_adapters.py`)
+## 3. Special Notice: `nyukat/GLAM` Runtime Compatibility Adjustment (`src/triage/exp2_adapters.py`)
 
 `nyukat/GLAM` is governed by a proprietary New York University non-commercial research license (`nyukat/GLAM/LICENSE`) stating:
 > *"1) the above copyright notice, this paragraph and the following three paragraphs will prominently appear in all internal copies and modifications; 2) no rights to sublicense or further distribute this model are granted; 3) no rights to modify this model are granted; and 4) no rights to assign this license are granted."*
@@ -29,6 +55,6 @@ During internal Experiment 2 evaluation under PyTorch 2.5.1, `src.modeling.commo
 
 ---
 
-## 3. Dataset Governance Summary
+## 4. Dataset Governance Summary
 
-All six imaging cohorts remain governed by their respective data providers and Data Use Agreements; no patient-level records, DICOMs, or case-level outcome manifests are included in this repository. See [docs/DATA_AVAILABILITY.md](docs/DATA_AVAILABILITY.md) for official portals, citations, and access terms.
+All six imaging cohorts remain governed by their respective data providers and Data Use Agreements; no patient-level records, case IDs, DICOMs, or case-level outcome manifests are included in this repository. See [docs/DATA_AVAILABILITY.md](docs/DATA_AVAILABILITY.md) for official portals, citations, and access terms.

@@ -16,7 +16,9 @@ This guide maps all machine-readable aggregate outputs, statistical audits, and 
 | **B (Pretrained)** | `nyu_fourview_pretrained` | `0.7925` | `0.1490` | `100.00%` (`151/151`) | `1.99%` (`120/6,033`) | `1.94%` | `0` |
 
 - **Core Takeaway:** At source-selected `98%` thresholds, only two primary models achieved `>=98%` observed sensitivity (`nyu_fourview_pretrained` `100.00%`, `dinov2_rsna` `98.01%`), and neither exceeded `9.86%` specificity — leaving `>90%` of noncancer examinations retained for radiologist review.
-- **RSNA 2-Fold Source OOF Headroom (`N = 2,382`, `97` cancers):** OOF `@98%` dismissal spanned only `6.76%–13.39%`, and 3 of 6 primary models dropped below `98%` sensitivity under half-fold source calibration (`dinov2_rsna` `96.91%`, `resnet50_rsna` `97.94%`, `nyu_fourview_pretrained` `96.91%`).
+- **RSNA 2-Fold Source OOF Headroom (`N = 2,382`, `97` cancers):** OOF `@98%` dismissal spanned only `6.76%–13.39%`, and 3 of 6 primary models dropped below `98%` sensitivity under half-fold (`C=48–49`) source calibration (`dinov2_rsna` `96.91%`, `resnet50_rsna` `97.94%`, `nyu_fourview_pretrained` `96.91%`).
+- **Score Shifts & Missed-Cancer Overlap (`151` NLBS cancers):** `121` cancers were retained by all six primary models and `30` were missed by at least one (`ce_b5`/`trust_b5` Jaccard overlap `0.652` at `98%` and `0.903` at `95%`; `dinov2_rsna` missed `3` disjoint cancers, Jaccard `0.000`). Steep downward cancer-positive model-score shifts occurred in `ce_b5` (`-0.2365`, `KS D=0.5538`) and `trust_b5` (`-0.1991`, `KS D=0.5649`), whereas the remaining four models showed smaller cancer-positive shifts (`-0.0255` to `+0.1440`).
+- **Manuscript Deliverable Alignment (RSNA Original Research):** `4` main tables (`Tables 1–4`), `6` main figures (`Figures 1–6` in `figures/`), `11` supplementary tables (`Tables S1–S11`), `6` supplementary figures (`Figures S1–S6`), and `35` references (`references/references.bib`).
 
 ---
 

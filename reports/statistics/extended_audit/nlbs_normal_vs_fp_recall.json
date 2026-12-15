@@ -1,0 +1,334 @@
+{
+  "schema_version": "paper1_nlbs_normal_vs_fp_recall_v2_2_8",
+  "generated_at_utc": "2026-12-15T15:24:29.195070+00:00",
+  "analysis_role": "post_hoc_exploratory_locked_predictions_only",
+  "seed": 42,
+  "n_boot": 2000,
+  "n_clusters_total": 5868,
+  "models": {
+    "ce_b5": {
+      "target_98": {
+        "tau": 0.0961934626102447,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 1397,
+          "n_retained": 3160,
+          "dismissal_rate": 0.3065613342111038,
+          "retained_rate": 0.6934386657888962,
+          "ci95_low": 0.2920079359535154,
+          "ci95_high": 0.3203846909237942
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 473,
+          "n_retained": 1003,
+          "dismissal_rate": 0.32046070460704607,
+          "retained_rate": 0.679539295392954,
+          "ci95_low": 0.29757270982593675,
+          "ci95_high": 0.3427006503380144
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": -1.3899370395942245,
+          "ci95_low": -4.1055310867933,
+          "ci95_high": 1.2790292191145036
+        }
+      },
+      "target_95": {
+        "tau": 0.124415136873722,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 2312,
+          "n_retained": 2245,
+          "dismissal_rate": 0.5073513276278253,
+          "retained_rate": 0.4926486723721747,
+          "ci95_low": 0.4916853154734114,
+          "ci95_high": 0.5217082995268115
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 729,
+          "n_retained": 747,
+          "dismissal_rate": 0.49390243902439024,
+          "retained_rate": 0.5060975609756098,
+          "ci95_low": 0.46872693153646233,
+          "ci95_high": 0.5186216514549872
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": 1.3448888603435072,
+          "ci95_low": -1.512879391826064,
+          "ci95_high": 4.246126984738266
+        }
+      }
+    },
+    "trust_b5": {
+      "target_98": {
+        "tau": 0.1795480698347091,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 1824,
+          "n_retained": 2733,
+          "dismissal_rate": 0.40026333113890716,
+          "retained_rate": 0.5997366688610928,
+          "ci95_low": 0.3853345217242656,
+          "ci95_high": 0.41525292174709877
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 600,
+          "n_retained": 876,
+          "dismissal_rate": 0.4065040650406504,
+          "retained_rate": 0.5934959349593496,
+          "ci95_low": 0.3813547760538303,
+          "ci95_high": 0.43141232106339467
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": -0.6240733901743234,
+          "ci95_low": -3.486337472612807,
+          "ci95_high": 2.2276729659938916
+        }
+      },
+      "target_95": {
+        "tau": 0.1954631060361862,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 2279,
+          "n_retained": 2278,
+          "dismissal_rate": 0.500109721307878,
+          "retained_rate": 0.499890278692122,
+          "ci95_low": 0.4848653794780771,
+          "ci95_high": 0.5147387417592724
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 740,
+          "n_retained": 736,
+          "dismissal_rate": 0.5013550135501355,
+          "retained_rate": 0.49864498644986455,
+          "ci95_low": 0.4750673854447439,
+          "ci95_high": 0.526795983883765
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": -0.12452922422574453,
+          "ci95_low": -3.0376333000197815,
+          "ci95_high": 2.818066432439063
+        }
+      }
+    },
+    "dinov2_rsna": {
+      "target_98": {
+        "tau": 0.183435708284378,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 486,
+          "n_retained": 4071,
+          "dismissal_rate": 0.10664911125740618,
+          "retained_rate": 0.8933508887425938,
+          "ci95_low": 0.09720696490694358,
+          "ci95_high": 0.11549521880788198
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 109,
+          "n_retained": 1367,
+          "dismissal_rate": 0.07384823848238482,
+          "retained_rate": 0.9261517615176151,
+          "ci95_low": 0.06085123050370325,
+          "ci95_high": 0.08742434431741762
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": 3.280087277502136,
+          "ci95_low": 1.7132064430825784,
+          "ci95_high": 4.859471778441081
+        }
+      },
+      "target_95": {
+        "tau": 0.2065157741308212,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 860,
+          "n_retained": 3697,
+          "dismissal_rate": 0.18872064955014264,
+          "retained_rate": 0.8112793504498573,
+          "ci95_low": 0.1773805102131447,
+          "ci95_high": 0.2000011003521127
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 209,
+          "n_retained": 1267,
+          "dismissal_rate": 0.14159891598915988,
+          "retained_rate": 0.8584010840108401,
+          "ci95_low": 0.12394478740324966,
+          "ci95_high": 0.15927025711377615
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": 4.712173356098276,
+          "ci95_low": 2.6135582691968042,
+          "ci95_high": 6.748506649086878
+        }
+      }
+    },
+    "resnet50_rsna": {
+      "target_98": {
+        "tau": 0.0009927749633789,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 238,
+          "n_retained": 4319,
+          "dismissal_rate": 0.05222734254992319,
+          "retained_rate": 0.9477726574500768,
+          "ci95_low": 0.04572558088354581,
+          "ci95_high": 0.058915025853944314
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 89,
+          "n_retained": 1387,
+          "dismissal_rate": 0.06029810298102981,
+          "retained_rate": 0.9397018970189702,
+          "ci95_low": 0.04806959990032093,
+          "ci95_high": 0.07229279290199023
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": -0.8070760431106618,
+          "ci95_low": -2.1702088388035192,
+          "ci95_high": 0.5580319101692313
+        }
+      },
+      "target_95": {
+        "tau": 0.0069313049316406,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 914,
+          "n_retained": 3643,
+          "dismissal_rate": 0.20057055080096556,
+          "retained_rate": 0.7994294491990345,
+          "ci95_low": 0.18871194969671498,
+          "ci95_high": 0.21243788368474154
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 286,
+          "n_retained": 1190,
+          "dismissal_rate": 0.1937669376693767,
+          "retained_rate": 0.8062330623306233,
+          "ci95_low": 0.17325731351067408,
+          "ci95_high": 0.21489407127972024
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": 0.6803613131588865,
+          "ci95_low": -1.7286461656706664,
+          "ci95_high": 3.019696377803091
+        }
+      }
+    },
+    "gmic_pretrained": {
+      "target_98": {
+        "tau": 0.0288736540824174,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 1209,
+          "n_retained": 3348,
+          "dismissal_rate": 0.2653061224489796,
+          "retained_rate": 0.7346938775510203,
+          "ci95_low": 0.2516923815856391,
+          "ci95_high": 0.278993215009631
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 288,
+          "n_retained": 1188,
+          "dismissal_rate": 0.1951219512195122,
+          "retained_rate": 0.8048780487804879,
+          "ci95_low": 0.17448135678512378,
+          "ci95_high": 0.214776410704377
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": 7.01841712294674,
+          "ci95_low": 4.5410074199810335,
+          "ci95_high": 9.341879232554286
+        }
+      },
+      "target_95": {
+        "tau": 0.0466411337256431,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 1909,
+          "n_retained": 2648,
+          "dismissal_rate": 0.41891595347816546,
+          "retained_rate": 0.5810840465218345,
+          "ci95_low": 0.40369160966730877,
+          "ci95_high": 0.4335550538125511
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 460,
+          "n_retained": 1016,
+          "dismissal_rate": 0.3116531165311653,
+          "retained_rate": 0.6883468834688347,
+          "ci95_low": 0.28752584931237063,
+          "ci95_high": 0.33467277735170664
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": 10.726283694700017,
+          "ci95_low": 8.020326734867893,
+          "ci95_high": 13.538617671897232
+        }
+      }
+    },
+    "nyu_fourview_pretrained": {
+      "target_98": {
+        "tau": 0.02142770960927,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 101,
+          "n_retained": 4456,
+          "dismissal_rate": 0.02216370419135396,
+          "retained_rate": 0.9778362958086461,
+          "ci95_low": 0.017904323844789016,
+          "ci95_high": 0.02679644297011463
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 19,
+          "n_retained": 1457,
+          "dismissal_rate": 0.012872628726287264,
+          "retained_rate": 0.9871273712737128,
+          "ci95_low": 0.007392349000194979,
+          "ci95_high": 0.018919558936473683
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": 0.9291075465066696,
+          "ci95_low": 0.1813978743807148,
+          "ci95_high": 1.6445655763989973
+        }
+      },
+      "target_95": {
+        "tau": 0.0349914357066154,
+        "normal": {
+          "n_total": 4557,
+          "n_dismissed": 738,
+          "n_retained": 3819,
+          "dismissal_rate": 0.1619486504279131,
+          "retained_rate": 0.8380513495720869,
+          "ci95_low": 0.15083491999412377,
+          "ci95_high": 0.17352080492764024
+        },
+        "false_positive_recall": {
+          "n_total": 1476,
+          "n_dismissed": 226,
+          "n_retained": 1250,
+          "dismissal_rate": 0.15311653116531165,
+          "retained_rate": 0.8468834688346883,
+          "ci95_low": 0.13587520202324666,
+          "ci95_high": 0.17169002966701363
+        },
+        "normal_minus_fp_recall_pp": {
+          "point": 0.883211926260144,
+          "ci95_low": -1.2645952620636405,
+          "ci95_high": 2.8934031335883574
+        }
+      }
+    }
+  }
+}

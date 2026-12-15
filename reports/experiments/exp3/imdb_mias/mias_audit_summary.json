@@ -1,0 +1,19 @@
+{
+  "dataset_id": "mias_v1_21",
+  "apollo_item_url": "https://www.repository.cam.ac.uk/items/b6a97f0c-3b9b-40ad-8f18-3d121eef1459",
+  "apollo_doi": "https://doi.org/10.17863/CAM.105113",
+  "archive_filename": "miasdbv1.21.zip",
+  "archive_size_bytes": 1617327652,
+  "archive_md5": "d790185baed18ab199efc85388b75dfc",
+  "archive_sha256": "2bf4f7d68d1fa4fae2f9e0edc4da2b1a1aa18986d4a30be5d7f53572cc2713f4",
+  "zip_entry_count": 325,
+  "extracted_file_count": 324,
+  "pgm_count": 322,
+  "non_pgm_count": 2,
+  "n_pairs": 161,
+  "n_mlo_views": 322,
+  "n_cc_views": 0,
+  "duplicate_file_hashes_count": 0,
+  "duplicate_pixel_hashes_count": 0,
+  "note": "Aggregate archive verification summary only; per-image filenames, hashes, pixel statistics, storage paths, and embedded PDF text are excluded from public release."
+}

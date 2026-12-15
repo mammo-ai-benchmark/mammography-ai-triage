@@ -1,7 +1,7 @@
 # Expanded Three-Experiment External Validation Protocol (v1.0)
 
 **Effective Date:** 2026-11-24  
-**Status:** PHASE 1 DESIGN & AUDIT (POST HOC PROTOCOL EXTENSION — ZERO PHASE 2 FULL RUNS LAUNCHED)  
+**Status:** EXECUTED & LOCKED (POST-HOC PROTOCOL EXTENSION — SEE `reports/experiments/`)  
 **Primary Benchmark Preservation:** The original six-model benchmark ([protocol_v1.md](protocol_v1.md)) and its locked results ([six_model_summary.md](../reports/primary/six_model_summary.md)) remain completely unmodified and immutable.  
 **Retrospective Disclosure:** The original six-model NLBS evaluation (`N = 6,184` common 4-view exams, `151` cancers) was completed and observed on `2026-11-24` (`ce_b5`: `0.7089` AUROC / `90.07%` @98%; `trust_b5`: `0.7040` / `84.77%`; `dinov2_rsna`: `0.6299` / `98.01%`; `resnet50_rsna`: `0.6452` / `97.35%`; `gmic_pretrained`: `0.8541` / `97.35%`; `nyu_fourview_pretrained`: `0.7925` / `100.00%` [`1.94%` dis]). This three-experiment expansion is therefore explicitly registered as a **post hoc protocol extension** designed after observing those outcomes, NOT a prospectively blinded pre-observation design.
 

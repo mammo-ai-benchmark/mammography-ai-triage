@@ -1,0 +1,39 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Restricted medical images, raw archives, & external clones
+*.dcm
+*.dicom
+*.pgm
+*.zip
+*.tar
+*.tar.gz
+*.gz
+/external/
+/datasets/
+/models/
+/logs/
+
+# Keep published figures tracked
+!figures/*.png
+!figures/*.svg
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

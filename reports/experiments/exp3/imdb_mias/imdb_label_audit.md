@@ -1,4 +1,4 @@
-# IMDB (India) Label, Identity & Outcome Reliability Audit
+# IMDB (India) Label, Identity & Outcome Reliability Audit (Aggregate Summary)
 
 **Dataset:** Indian Mammography DataBase (IMDB) — Release 1.0 (`MAMOS_1000000004`) & Release 2.0 (`MAMOS_1000000050`)  
 **Source Portal:** Indian Biological Images Archive (IBIA), DBT India (`https://ibdc.dbt.gov.in/ibia/studybrowse/`)  
@@ -10,10 +10,10 @@
 
 ## 1. Cross-Release Patient Identity Audit (`imdb_r1` vs `imdb_r2`)
 
-- **Release 1.0 (`MAMOS_1000000004`):** `583` unique `De-identified Patient ID` values formatted as zero-padded 4-digit strings (`0000`–`0582`), `3,577` images.
-- **Release 2.0 (`MAMOS_1000000050`):** `2,636` unique `De-identified Patient ID` values formatted as `pt_001`–`pt_2636` (`9,097` images).
-- **Collision Finding (`CRITICAL`):** Direct string overlap is `0`, **but numeric-suffix overlap is `582`** (`0001`–`0582` vs `pt_001`–`pt_582`) because `deidentification/deidentify.py` assigns sequential `pt_XXX` IDs starting from `1` independently per release batch.
-- **Resolution:** All manifests namespace `cluster_id` and `exam_id` by release (`imdb_r1_0000` vs `imdb_r2_pt_001`), preventing false cross-release patient merges. Total unique release-namespaced exams/clusters = **`3,219`** (`583 + 2,636`), **`12,674`** images.
+- **Release 1.0 (`MAMOS_1000000004`):** `583` unique de-identified patient IDs formatted as 4-digit zero-padded strings, `3,577` images.
+- **Release 2.0 (`MAMOS_1000000050`):** `2,636` unique de-identified patient IDs formatted with a `pt_` sequential prefix, `9,097` images.
+- **Collision Finding (`CRITICAL`):** Direct string overlap is `0`, **but numeric-suffix overlap is `582`** because `deidentification/deidentify.py` restarts sequential IDs from `1` independently per release batch.
+- **Resolution:** All manifests namespace `cluster_id` and `exam_id` by release (`imdb_r1_*` vs `imdb_r2_*`), preventing false cross-release patient merges. Total unique release-namespaced exams/clusters = **`3,219`** (`583 + 2,636`), **`12,674`** images.
 
 ---
 
@@ -32,7 +32,7 @@ Both releases mix **Full-Field Digital Mammography (`2D-Mammo` -> `FFDM`)** and 
 | **Total (`imdb`)** | **FFDM + SM** | **`12,674`** | **`3,219`** | **`389`** | **`2,153`** | **`338`** |
 
 - **Key Observation:** In `imdb_r1`, almost every patient (`549/583`) has *both* FFDM and SM views (averaging `~6.1` images/patient). In `imdb_r2`, `FFDM` and `SM` are largely disjoint (`1,645 + 1,051 = 2,696` vs `2,636` total patients, meaning only `60` patients have both).
-- **Quarantine & Cohort Rule:** `select_common_4view_cohort` strictly prefers `FFDM` over `SM` when selecting one image per `{L-CC, L-MLO, R-CC, R-MLO}` slot, and sensitivity analyses MUST report `FFDM`-only and `SM`-only separately to avoid confounding synthetic C-View domain shift with FFDM generalization.
+- **Quarantine & Cohort Rule:** `select_common_4view_cohort` strictly prefers `FFDM` over `SM` when selecting one image per `{L-CC, L-MLO, R-CC, R-MLO}` slot, and sensitivity analyses report `FFDM`-only and `SM`-only separately to avoid confounding synthetic C-View domain shift with FFDM generalization.
 
 ---
 
@@ -59,22 +59,22 @@ Because `deidentify.py` neutralizes all DICOM dates to `20260101` and IBIA does 
 | `unknown_or_ambiguous` | `4` | `1` | `32` | `5` | `36` | `6` |
 | **Total** | **`3,577`** | **`583`** | **`9,097`** | **`2,636`** | **`12,674`** | **`3,219`** |
 
-### 3.3 Data Hygiene & Discordant Label Findings
+### 3.3 Aggregate Data Hygiene & Discordant Label Findings
 1. **Case inconsistency in `r2`:** `Ground truth label` uses both `'cancer'` (`868`) and `'Cancer'` (`8`); `Mammography type` uses `'C-View'` in `r1` vs `'C-view'` in `r2`; `Breast density` in `r2` has `'non_dense'` (`1`) alongside `'not_dense'` (`5,600`). All manifest builders normalize case.
 2. **Unilateral / Mixed-Label Patients:** `61` patients in `r1` and `168` patients in `r2` have mixed image-level labels (`Cancer` on affected breast, `Not cancer` on contralateral breast). Exam-level `outcome_label` is `max` across images (`1` if any image is `Cancer`), matching exam-level evaluation.
-3. **Discordant `BI-RADS` vs `Ground truth label` (`unknown_or_ambiguous` = `6` exams):**
-   - `r1` patient `0406` (`4` images): `BI-RADS 1`, `Clinical Indication = Prior history of breast cancer on FU`, `ICD-11 = 2C6Z`, labeled `Cancer`.
-   - `r2` `pt_2205` (`2` images): `BI-RADS 2 (Post op changes)`, labeled `cancer` without histopathology text.
-   - `r2` `BI-RADS 0` (`30` images total: `22` `Not cancer`, `8` `cancer` where `pt_297` and `pt_1352` have `Histopath: Invasive/Metastatic carcinoma` in report text).
+3. **Discordant `BI-RADS` vs `Ground truth label` (`unknown_or_ambiguous` = `6` exams, `36` images total):**
+   - `1` exam (`4` images) in `r1` carried `BI-RADS 1` alongside a cancer label and prior-cancer follow-up indication.
+   - `1` exam (`2` images) in `r2` carried `BI-RADS 2` alongside a cancer label without histopathology text.
+   - `4` exams (`30` images total across `r2` `BI-RADS 0`: `22` `Not cancer`, `8` `cancer`) had incomplete imaging assessments with mixed histopathology documentation; individual case IDs are omitted from public release.
 
 ---
 
 ## 4. Label-Blind Inference & Protected Outcome Manifests
 
-All manifests were generated deterministically via `scripts/build_imdb_manifests.py` and validated with `src.triage.external_datasets.write_manifest_pair` (zero forbidden label columns, clean `acquisition_meta` JSON):
+All local manifests were generated deterministically via `scripts/build_imdb_manifests.py` and validated with `src.triage.external_datasets.write_manifest_pair` (zero forbidden label columns, clean `acquisition_meta` JSON; raw manifests are excluded from public redistribution):
 
-| Dataset ID | Inference Manifest (Label-Blind) | Outcome Manifest (Protected) | Exams | Positives |
-|---|---|---|---:|---:|
-| `imdb_r1` | `datasets/exp3_meta/imdb_r1_inference_manifest.csv` | `datasets/exp3_meta/imdb_r1_outcome_manifest.csv` | `583` | `73` |
-| `imdb_r2` | `datasets/exp3_meta/imdb_r2_inference_manifest.csv` | `datasets/exp3_meta/imdb_r2_outcome_manifest.csv` | `2,636` | `316` |
-| `imdb` | `datasets/exp3_meta/imdb_inference_manifest.csv` | `datasets/exp3_meta/imdb_outcome_manifest.csv` | `3,219` | `389` |
+| Dataset ID | Cohort Scope | Exams | Positives |
+|---|---|---:|---:|
+| `imdb_r1` | Release 1.0 (all modalities) | `583` | `73` |
+| `imdb_r2` | Release 2.0 (all modalities) | `2,636` | `316` |
+| `imdb` | Combined releases | `3,219` | `389` |

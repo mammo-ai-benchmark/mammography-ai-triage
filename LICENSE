@@ -1,4 +1,4 @@
-MIT License (Author-Written Code Only)
+MIT License
 
 Copyright (c) 2026 Tahsin Raihan Robbani and Hasin Ishrak
 
@@ -19,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-SCOPE & THIRD-PARTY RESTRICTIONS
-
-1. This MIT License applies ONLY to original analysis, preprocessing wrappers,
-   evaluation harnesses, statistical scripts, and figure generators written by
-   the authors of this repository.
-2. Third-party model architectures, upstream repositories, pretrained weights,
-   and external medical imaging datasets remain governed strictly by their
-   respective upstream licenses and Data Use Agreements (including AGPL-3.0,
-   CC BY-NC-SA 4.0, CC BY-NC 4.0, proprietary non-commercial terms, and the
-   RSNA-SMBC DUA). See THIRD_PARTY_NOTICES.md and docs/DATA_AVAILABILITY.md.
-3. No medical imaging datasets, case-level clinical manifests, or model weight
-   checkpoints are redistributed in this repository.

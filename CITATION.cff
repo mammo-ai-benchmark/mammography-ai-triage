@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or evaluation protocol, please cite the accompanying manuscript."
+title: "High-Sensitivity Mammography AI Triage at Source-Selected Thresholds: External Testing in Canadian Screening and Cross-Domain Cohorts"
+type: software
+authors:
+  - family-names: Robbani
+    given-names: Tahsin Raihan
+    orcid: "https://orcid.org/0009-0001-8263-217X"
+  - family-names: Ishrak
+    given-names: Hasin
+    orcid: "https://orcid.org/0009-0003-5249-0427"
+repository-code: "https://github.com/mammo-ai-benchmark/mammography-ai-triage"
+license: MIT
+keywords:
+  - breast cancer screening
+  - mammography
+  - artificial intelligence
+  - external validation
+  - triage

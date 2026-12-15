@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or evaluation protocol, please cite the accompanying manuscript."
+message: "If you use this software or evaluation protocol, please cite the accompanying manuscript. Author-written code is MIT-licensed; derived EfficientNet-PyTorch files in src/models/ are Apache-2.0, and third-party models/datasets remain under their respective upstream terms (see THIRD_PARTY_NOTICES.md)."
 title: "High-Sensitivity Mammography AI Triage at Source-Selected Thresholds: External Testing in Canadian Screening and Cross-Domain Cohorts"
 type: software
 authors:
@@ -10,7 +10,9 @@ authors:
     given-names: Hasin
     orcid: "https://orcid.org/0009-0003-5249-0427"
 repository-code: "https://github.com/mammo-ai-benchmark/mammography-ai-triage"
-license: MIT
+license:
+  - MIT
+  - Apache-2.0
 keywords:
   - breast cancer screening
   - mammography

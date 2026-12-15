@@ -48,7 +48,7 @@ models:
     output_field: "malignant_pred"
     exam_aggregation: "max(malignant_pred across images)"
     rsna_training_required: false
-    status: parity_verifying
+    status: complete_locked
 
   - model_id: nyu_fourview_pretrained
     display_name: "NYU Four-View CNN (Image-Only)"
@@ -63,7 +63,7 @@ models:
     output_fields: ["left_malignant", "right_malignant"]
     exam_aggregation: "max(left_malignant, right_malignant)"
     rsna_training_required: false
-    status: parity_verifying
+    status: complete_locked
 
   - model_id: dinov2_rsna
     display_name: "DINOv2 ViT-S/14 + RSNA head"
@@ -78,7 +78,7 @@ models:
     head_architecture: "LayerNorm(384) -> Dropout(0.3) -> Linear(384, 1) (plus linear/MLP selection on train_calib only)"
     exam_aggregation: "max(image malignancy score)"
     rsna_training_required: true
-    status: weight_verified_pipeline_pending
+    status: complete_locked
 
   - model_id: resnet50_rsna
     display_name: "ResNet-50 (ImageNet-1K V2 + RSNA fine-tune)"
@@ -92,4 +92,4 @@ models:
     input_spec: "Reuse Stage-1 1520x912 uint16 crop -> aspect-preserving 768x512 (or 1024x614 benchmarked) -> TRUST augs -> ImageNet norm"
     exam_aggregation: "max(image malignancy score)"
     rsna_training_required: true
-    status: weight_verified_pipeline_pending
+    status: complete_locked

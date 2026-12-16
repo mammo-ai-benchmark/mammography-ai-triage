@@ -81,7 +81,7 @@ Threshold assignment defines `score >= tau` as **retained for radiologist review
 
 ### Key Failure-Mechanism Findings
 1. **Narrow Source Headroom:** RSNA two-fold out-of-fold `@98%` dismissal was only `6.76%–13.39%`, with `3/6` primary models dropping below `98%` sensitivity under half-fold (`C=48–49`) calibration.
-2. **Threshold Estimation Uncertainty:** Two-stage nested cluster bootstraps (`2,000` replicates) across the `97` source calibration cancers yielded wide uncertainty (`64.73%–100.00%` sensitivity; `1.13%–53.62%` specificity).
+2. **Threshold Estimation Uncertainty:** Two-stage nested cluster bootstraps (`2,000` replicates) across the `97` source calibration cancers yielded wide uncertainty (`64.73%–100.00%` sensitivity; `1.62%–66.39%` specificity).
 3. **Score Shift vs. Discrimination:** Models with moderate/high AUROC (`ce_b5` `0.7089`, `trust_b5` `0.7040`, `gmic_pretrained` `0.8541`) still failed to simultaneously hold `>=98%` sensitivity and substantial specificity under frozen RSNA cutoffs, and fine-tuning GMIC/NYU on RSNA raised dismissal (`33.15%`, `14.68%`) while lowering sensitivity below `98%` (`96.03%`, `96.69%`).
 4. **Domain Fragility:** Cross-domain AUROC and `@98%` sensitivity degraded sharply on diagnostic and legacy-film cohorts (`0.4486–0.7426` in four-view/eligible analyses; `7.69%–94.23%` sensitivity on MIAS film).
 
